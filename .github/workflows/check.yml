@@ -39,6 +39,23 @@ jobs:
           Invoke-WebRequest -Uri $Matches.url -OutFile $jar
           if ((Get-FileHash $jar -Algorithm SHA256).Hash -ne $Matches.sum) { throw 'TLC checksum mismatch' }
           "TLA2TOOLS=$jar" >> $env:GITHUB_ENV
+      - name: Fetch the pinned Lean toolchain for live proof tests
+        if: runner.os == 'Linux'
+        working-directory: src/skills/statechart/scripts
+        run: |
+          read -r version archive digest < <(node --input-type=module -e '
+            import { SUPPORTED_LEAN } from "./lean/ir.ts";
+            import { SUPPORTED_RELEASES } from "./lean/toolchain.ts";
+            const { filename, sha256 } = SUPPORTED_RELEASES[SUPPORTED_LEAN].assets.linux_x86_64;
+            console.log(SUPPORTED_LEAN, filename, sha256);
+          ')
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/$version/$archive" -o "$archive"
+          echo "$digest  $archive" | sha256sum -c -
+          unzip -q "$archive"
+          root="$RUNNER_TEMP/${archive%.zip}"
+          "$root/bin/lean" --version
+          echo "LEAN_SYSROOT=$root" >> "$GITHUB_ENV"
       - run: npm ci && npm test
         if: runner.os == 'Linux'
       - name: Check native Windows rule violations and temporal loops with TLC

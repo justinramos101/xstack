@@ -82,7 +82,7 @@ test('bundled native metadata preserves the explicit-only skill set', () => {
     'architect', 'arena', 'automate-me', 'benchmark-checklist', 'blast-radius', 'bro', 'correct',
     'create-formal-verification-skill', 'create-verification-skill', 'figure-it-out', 'how',
     'in-your-own-words', 'interrogate', 'ketchup', 'ketchup-video', 'maintain-formal-verification-skill',
-    'maintain-verification-skill', 'make-bot-ui', 'no-comments', 'poteto-help', 'poteto-mode',
+    'maintain-verification-skill', 'make-bot-ui', 'no-comments', 'no-prose', 'poteto-help', 'poteto-mode',
     'principle-attack-the-premise', 'principle-boundary-discipline', 'principle-build-the-lever',
     'principle-encode-lessons-in-structure', 'principle-exhaust-the-design-space', 'principle-experience-first',
     'principle-explain-the-number', 'principle-fix-root-causes', 'principle-foundational-thinking',

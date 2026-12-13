@@ -83,7 +83,7 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 | Bring a verification skill and its feature map back in line with the app | [`$maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | Formally verify a race, invariant, or other property that tests rarely reach | [`$create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`$maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| Draw the behavior checked by a TLA+ model and show the paths to broken rules | [`$statechart`](../statechart/SKILL.md) |
+| Show paths to broken rules in a TLA+ model or trace gaps and assumptions in a Lean 4 proof | [`$statechart`](../statechart/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`$benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`$figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`$show-me-your-work`](../show-me-your-work/SKILL.md) |
@@ -91,6 +91,7 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 | Turn their own working habits into a personal mode skill | [`$automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`$reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`$correct`](../correct/SKILL.md) |
+| Replace agent instructions with checks and test which remaining guidance helps | [`$no-prose`](../no-prose/SKILL.md) |
 | Build a page whose buttons trigger a bot, agent, or automation over a webhook | [`$make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Find their way around xstack | `$poteto-help` |
 
@@ -104,6 +105,7 @@ Close calls:
 - `$interrogate` tries to reproduce failures in the reviewed change, including working-tree edits, and reruns behavioral findings. `$blast-radius` traces what a change could break in its callers.
 - `$recall` rebuilds context across recent chats. `$ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `$figure-it-out` designs the workflow for a large change. Ask for Orchestrate when you need a standing coordinator and a resumable verification ledger across PRs. The Autonomous run playbook drives one task to its finish condition.
+- `$correct` starts with recurring mistakes. `$no-prose` starts with existing instructions and measures what happens when they are removed.
 
 Not in xstack:
 

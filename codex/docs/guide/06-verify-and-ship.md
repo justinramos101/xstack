@@ -129,6 +129,16 @@ From the installed skill directory, run `scripts/statechart SPEC.tla --out RUN_D
 
 **Migrating from xstack 0.8.** Replace `from-spec` with the spec path and use `--view` for reader-facing labels. The compiler writes `report.md` in place of `stories.md` and `summary.json`. For an old `--fixed` or `--against` comparison, check both specs in separate directories and compare their reports. For a `from-chart` design, write its agreed behavior as a TLA+ spec first. To reproduce an old `--expect-broken` reachability check, keep the named invariant and inspect its counterexample. Exit status 1 means a rule broke. For an image, follow the [SVG rendering instructions](../../skills/statechart/references/render.md).
 
+## Explain a Lean 4 proof
+
+```text
+$statechart explain Ledger.balance_ok in Ledger.lean. Which assumptions does it depend on?
+```
+
+For a trusted Lean 4.34.1 project, run `scripts/statechart /path/to/Ledger.lean Ledger.balance_ok --out RUN_DIR` from the installed skill directory, or use `node scripts/statechart.ts` with the same arguments on Windows. Use a temporary copy of a Lake package because setup can change the checkout. Add `--tactics` to see the raw proof steps.
+
+Start with `lemmas.mmd` to see dependencies. For tactic proofs, open `proof.mmd` to follow the branches. The [Lean report](../../skills/statechart/references/lean.md) explains gaps, failed steps, native computation and custom axioms. Exit 1 flags a finding worth reviewing. A clean result covers only the named theorem. Run the project build separately.
+
 ## Open the PR
 
 ```text

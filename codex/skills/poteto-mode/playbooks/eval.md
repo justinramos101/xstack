@@ -1,25 +1,11 @@
 ### Eval
 
-**You own the experiment design. Plan, blind, run, synthesize.**
+Use the smallest comparison that can change the decision. For a mechanical fix, run the relevant deterministic check and stop. For a behavior change, keep the experiment plan private to the coordinator.
 
-**Non-negotiables for blinding:**
-
-- Keep meta-instructions, comparison labels, scores and rubrics out of each candidate’s directories, files and briefing. The worker instructions and the assigned task use ordinary project terminology.
-- Give each candidate the same ordinary user task as its goal, with the shared worker instructions. Keep the coordinator’s evaluation goal and rubric private.
-- No chain-eliciting cues. Don't ask the candidate to list which skills, principles, or files they applied. Ask for design notes generally and grade chain-following from code shape, not self-report.
-- Sanitize directory and slug names. Use project-shaped names a user might pick.
-- Don't tell the candidate other candidates exist.
-- The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
-
-**Steps:**
-
-1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
-2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
-3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. For helpers that only dispatch, poll, or collect results, choose a lower supported effort within the configured budget. Same prompt to each. Pick each subagent's effort, and fast mode when the session exposes it, for the job, per the Subagents section.
-5. **Select a blinded judge** per the **arena** skill's Phase C. If no eligible judge can run, report the missing independent score. Judge sees outputs by sanitized label and the rubric, never a model name.
-6. **Verify the chain from transcripts, not self-report.** Read each candidate's local transcript using the exact active-session path or history API described in Codex runtime. Do not glob across unrelated project transcript directories. That crosses workspace boundaries and reads private chats from unrelated projects. Look at which files each candidate actually opened. Grade chain-following from the files it really read plus the shape of the code, never from the candidate's own claims.
-7. **Read every candidate output yourself** end to end. Compare with the judge’s rationale when a judge ran. Explain material disagreements and give your recommendation.
-
-**Reply:** variant under test, rubric, per-candidate notes, judge’s verdict or reason for skipping it, your synthesis, and a recommendation for whether to promote the variant.
+1. **Define the comparison.** Before trials, record the variants, realistic tasks, checks, exclusion rules and promotion threshold. Pair each variant with the unmodified baseline on the same task, model, effort, tools and budget. Add an unrelated task if the change could trigger too often or make other answers longer. For a multi-part change, test a minimal subset or leave one part out. Reserve a private rubric of 3–6 criteria for subjective questions.
+2. **Pilot the baseline.** Try each prompt once in ordinary user language. If every approach would pass or fail, revise the task and freeze the design again. Keep pilot results separate.
+3. **Isolate and blind.** Use [Codex runtime](../references/host-runtime.md) and [Arena](../../arena/SKILL.md) for worker permissions, model selection and available slots. Give each trial a fresh conversation without inherited evaluation context and its own neutral workspace with the assigned inputs. Include the [worker instructions](../worker.md), ordinary user goal and scope. Keep rubrics, comparison labels, other runs and coordinator notes outside candidate access. Avoid asking which skills, files or principles the worker used. If fresh contexts are unavailable, report the limit and run the deterministic checks you can.
+4. **Run matched trials.** Use the same prompt for every variant of a task. Run independent trials in parallel where permitted. When variation could reverse the verdict, run at least two trials per task, model and variant. Report the spread. Treat differences within noise as inconclusive.
+5. **Check exposure.** Use only the assigned run’s transcript or history API. Check actual file opens, automatically loaded instructions and the resulting work. Look for reads of sibling variants, Git history or other runs that reveal the comparison. Record missing evidence, leaks, dropouts and missed instructions. Report totals for all assigned runs before any subset that followed the protocol. Never infer adherence from self-report or search unrelated chats.
+6. **Grade.** Run deterministic checks first. If those decide the outcome, skip the judge. Otherwise strip model names, branch names, commit IDs and worker notes. Give a read-only judge from another vendor the anonymized artifacts and subjective rubric, following Arena Phase C. If none is available, disclose the missing independent score. Use one scale across outputs. For pairwise judgments, repeat with the order reversed in a fresh context, count flips as ties and check whether longer answers win on length alone.
+7. **Decide.** Read each output, explain disagreements with the judge and show blinded baseline and variant pairs when readers must assess prose or judgment. Report the checks, rubric, per-trial evidence, any missing scores and a recommendation to promote, trim, reject or gather more evidence.

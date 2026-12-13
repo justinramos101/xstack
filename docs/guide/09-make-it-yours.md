@@ -1,6 +1,6 @@
 # Make it yours
 
-poteto-mode is one person's style. The playbooks, routing, and model roles underneath work the same with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, authoring a focused skill, and testing a skill change before you trust it.
+poteto-mode is one person's style. The playbooks, routing, and model roles underneath work the same with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, pruning agent instructions, authoring a focused skill, and testing a skill change before you trust it.
 
 Start smaller than you think. You don't need many skills on day one, or even this whole plugin. Prompt plainly, watch where agents fail, and add a skill or a check when the same failure shows up twice.
 
@@ -49,6 +49,16 @@ It reads recent commits, reverts, review comments, and comments that explain wor
 
 Run it with no argument and it finds the classes from history on its own. `$reflect` and `$correct` split the work. `$reflect` improves skills from one session. `$correct` changes the repo so a mistake class can't come back. Pair it with `$architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
 
+## Prune agent instructions with `$no-prose`
+
+```text
+$no-prose audit AGENTS.md and .agents/skills for rules we could enforce automatically. No edits yet.
+```
+
+[`$no-prose`](../../src/skills/no-prose/SKILL.md) starts with what agents read. An audit lists redundant claims and proposes checks. To apply the changes, ask it to replace enforceable rules and prune the remaining text. It verifies each replacement and protects operational and policy requirements.
+
+For guidance that needs judgment, the skill compares full, domain-only and minimal instructions on the same tasks. It runs three trials per condition and keeps text when the evidence is inconclusive. Limit the scope to the files you want to test.
+
 ## Author a focused skill
 
 When you already know the workflow you want to capture:
@@ -89,9 +99,9 @@ $poteto-mode update the review skill so it flags missing migrations, and eval th
 
 Asking for the eval up front keeps the edit honest. A fix written from one bad session tends to overfit that session, and over many edits the skill drifts. The eval catches the drift before it ships.
 
-The [Eval playbook](../../src/skills/poteto-mode/playbooks/eval.md) is built around one failure mode, the observer effect. An agent that knows it's being evaluated behaves differently. So candidate agents get a task that looks like ordinary work, in sanitized directories, and never see the words "eval" or "candidate" or each other's existence. One judge scores all outputs under neutral labels. The judge grades whether a candidate followed the skill's links by which files it read, not by what it claims.
+The [Eval playbook](../../src/skills/poteto-mode/playbooks/eval.md) pairs the change with the original on the same task and model. For the migration example, use a change that needs a migration and another that doesn’t. Decide beforehand how many misses and false alarms are acceptable. Give each worker a fresh context with only the ordinary task and its assigned instructions.
 
-Read every output yourself before accepting the verdict. If you disagree with the judge, suspect the rubric before you suspect your judgment.
+Check the results automatically where possible. For subjective differences, compare anonymous outputs in both orders. The playbook reports missing independent scores, leaked instructions and noisy results so you can judge the evidence yourself.
 
 ## Build a bot UI with `$make-bot-ui`
 
